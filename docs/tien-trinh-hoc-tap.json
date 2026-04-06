@@ -1,0 +1,102 @@
+{
+    "duAn": "Hệ Thống Quản Lý Nhiệm Vụ PHP",
+    "ngayCapNhat": "2026-04-05",
+    "tienDoTongThe": 100,
+    "khaiNiem": [
+        {
+            "ten": "PHP Backend Development",
+            "moTa": "Xây dựng REST API bằng PHP thuần với SQLite3",
+            "kyNang": ["PHP syntax", "SQLite3 class", "Prepared statements", "CORS headers", "JSON response"],
+            "tienDo": 100,
+            "ghiChu": "Hoàn thành đầy đủ CRUD API với validation và error handling"
+        },
+        {
+            "ten": "Single Page Application (SPA)",
+            "moTa": "Xây dựng SPA bằng vanilla JavaScript không framework",
+            "kyNang": ["DOM manipulation", "Template literals", "Fetch API", "Event handling", "State management"],
+            "tienDo": 100,
+            "ghiChu": "Tái tạo component pattern của React bằng JS thuần"
+        },
+        {
+            "ten": "RESTful API Design",
+            "moTa": "Thiết kế API tuân thủ REST conventions",
+            "kyNang": ["HTTP methods", "Status codes", "JSON request/response", "Query parameters", "Error handling"],
+            "tienDo": 100,
+            "ghiChu": "GET/POST/PUT/DELETE với status codes chuẩn"
+        },
+        {
+            "ten": "CSS Design System",
+            "moTa": "Xây dựng hệ thống thiết kế CSS premium",
+            "kyNang": ["CSS custom properties", "Glassmorphism", "Gradients", "Animations", "Responsive design"],
+            "tienDo": 100,
+            "ghiChu": "Dark mode glassmorphism với micro-animations"
+        },
+        {
+            "ten": "Database Management",
+            "moTa": "Quản lý cơ sở dữ liệu SQLite",
+            "kyNang": ["CREATE TABLE", "CRUD operations", "Prepared statements", "PRAGMA configuration", "Data validation"],
+            "tienDo": 100,
+            "ghiChu": "Schema tương thích hoàn toàn với phiên bản Node.js"
+        },
+        {
+            "ten": "Security Best Practices",
+            "moTa": "Áp dụng các biện pháp bảo mật cơ bản",
+            "kyNang": ["SQL injection prevention", "XSS prevention", "Input validation", "CORS configuration"],
+            "tienDo": 85,
+            "ghiChu": "Prepared statements + escapeHtml, chưa có authentication"
+        },
+        {
+            "ten": "Migration Pattern",
+            "moTa": "Chuyển đổi ứng dụng giữa các technology stacks",
+            "kyNang": ["Phân tích ứng dụng nguồn", "Mapping component patterns", "API compatibility", "Schema migration"],
+            "tienDo": 100,
+            "ghiChu": "React → PHP thành công, giữ nguyên chức năng và schema"
+        }
+    ],
+    "khoangTrong": [
+        {
+            "linhVuc": "Authentication & Authorization",
+            "moTa": "Chưa triển khai hệ thống đăng nhập/phân quyền",
+            "mucDoQuanTrong": "Cao",
+            "deXuat": "Tìm hiểu JWT hoặc session-based auth trong PHP"
+        },
+        {
+            "linhVuc": "Automated Testing",
+            "moTa": "Chưa có unit test tự động cho PHP backend",
+            "mucDoQuanTrong": "Trung bình",
+            "deXuat": "Nghiên cứu PHPUnit hoặc Pest testing framework"
+        },
+        {
+            "linhVuc": "Advanced State Management",
+            "moTa": "State management đơn giản, chưa có undo/redo",
+            "mucDoQuanTrong": "Thấp",
+            "deXuat": "Tìm hiểu Command pattern cho undo/redo"
+        }
+    ],
+    "baiTapTiepTheo": [
+        {
+            "ten": "Thêm Authentication JWT",
+            "moTa": "Triển khai đăng nhập bằng JWT trong PHP",
+            "kyNangMoi": ["JWT", "Password hashing", "Middleware pattern"],
+            "doKho": "Trung bình"
+        },
+        {
+            "ten": "Thêm PHPUnit Tests",
+            "moTa": "Viết unit tests cho API endpoints",
+            "kyNangMoi": ["PHPUnit", "Test-Driven Development", "Mocking"],
+            "doKho": "Trung bình"
+        },
+        {
+            "ten": "Chuyển sang MySQL/PostgreSQL",
+            "moTa": "Thay SQLite bằng database server",
+            "kyNangMoi": ["PDO", "Database migration", "Connection pooling"],
+            "doKho": "Dễ"
+        },
+        {
+            "ten": "Triển khai WebSocket cho realtime",
+            "moTa": "Cập nhật realtime khi có thay đổi từ user khác",
+            "kyNangMoi": ["Ratchet PHP", "WebSocket", "Event-driven"],
+            "doKho": "Khó"
+        }
+    ]
+}

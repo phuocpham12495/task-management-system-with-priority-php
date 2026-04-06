@@ -1,0 +1,89 @@
+{
+    "tenDuAn": "Hệ Thống Quản Lý Nhiệm Vụ với Phân Cấp Ưu Tiên - PHP",
+    "phienBan": "1.0.0",
+    "ngayBatDau": "2026-04-05",
+    "trangThai": "Hoàn thành",
+    "tinhNang": [
+        {
+            "ten": "CRUD Nhiệm Vụ",
+            "moTa": "Tạo, đọc, cập nhật, xóa nhiệm vụ qua REST API",
+            "mucUuTien": "P0",
+            "trangThai": "Hoàn thành",
+            "sprint": 1
+        },
+        {
+            "ten": "Phân Cấp Ưu Tiên",
+            "moTa": "Hỗ trợ 3 mức ưu tiên: Cao, Trung bình, Thấp với mã màu",
+            "mucUuTien": "P0",
+            "trangThai": "Hoàn thành",
+            "sprint": 1
+        },
+        {
+            "ten": "Đánh Dấu Hoàn Thành",
+            "moTa": "Toggle trạng thái hoàn thành/chưa hoàn thành",
+            "mucUuTien": "P0",
+            "trangThai": "Hoàn thành",
+            "sprint": 1
+        },
+        {
+            "ten": "Hạn Chót & Cảnh Báo Khẩn",
+            "moTa": "Đặt hạn chót, cảnh báo khi gần hoặc quá hạn (< 24h)",
+            "mucUuTien": "P1",
+            "trangThai": "Hoàn thành",
+            "sprint": 1
+        },
+        {
+            "ten": "Lọc & Sắp Xếp",
+            "moTa": "Lọc theo ưu tiên, trạng thái. Sắp xếp theo hạn chót, ưu tiên, ngày tạo",
+            "mucUuTien": "P1",
+            "trangThai": "Hoàn thành",
+            "sprint": 1
+        },
+        {
+            "ten": "Giao Diện Dark Glassmorphism",
+            "moTa": "Premium dark-mode UI với backdrop blur, gradients, micro-animations",
+            "mucUuTien": "P1",
+            "trangThai": "Hoàn thành",
+            "sprint": 1
+        },
+        {
+            "ten": "Responsive Design",
+            "moTa": "Giao diện thích ứng mọi kích thước màn hình",
+            "mucUuTien": "P2",
+            "trangThai": "Hoàn thành",
+            "sprint": 1
+        },
+        {
+            "ten": "Tài Liệu Tiếng Việt",
+            "moTa": "10 tài liệu đầy đủ trong thư mục docs/",
+            "mucUuTien": "P2",
+            "trangThai": "Hoàn thành",
+            "sprint": 1
+        }
+    ],
+    "doThi_PhuThuoc": {
+        "config.php": [],
+        "tasks.php": ["config.php"],
+        "api.js": [],
+        "app.js": ["api.js"],
+        "index.html": ["styles.css", "api.js", "app.js"],
+        "styles.css": []
+    },
+    "ruiRo": [
+        {
+            "moTa": "SQLite3 extension không được bật trên hosting",
+            "mucDo": "Trung bình",
+            "giamThieu": "Kiểm tra phpinfo() trước khi triển khai"
+        },
+        {
+            "moTa": "Quyền ghi file database.sqlite",
+            "mucDo": "Thấp",
+            "giamThieu": "chmod 664 database.sqlite"
+        },
+        {
+            "moTa": "Backdrop-filter không support trên IE",
+            "mucDo": "Thấp",
+            "giamThieu": "Fallback background-color đã được thiết lập"
+        }
+    ]
+}

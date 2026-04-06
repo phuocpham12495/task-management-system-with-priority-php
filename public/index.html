@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Hệ thống quản lý nhiệm vụ với phân cấp ưu tiên - PHP Backend">
+    <title>Task Manager — Quản Lý Nhiệm Vụ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="app-backdrop"></div>
+    
+    <div id="app" class="container">
+        <header class="app-header">
+            <div class="header-glow"></div>
+            <h1 class="app-title">
+                <span class="title-icon">📋</span>
+                Task Manager
+            </h1>
+            <p class="app-subtitle">Quản lý nhiệm vụ thông minh với phân cấp ưu tiên</p>
+        </header>
+
+        <main id="main-content">
+            <!-- Add Task Button (shown when form is hidden) -->
+            <div id="add-task-btn-container" class="mb-4">
+                <button id="btn-add-task" class="btn btn-primary btn-glow w-full" onclick="App.showForm()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                    Thêm Nhiệm Vụ Mới
+                </button>
+            </div>
+
+            <!-- Task Form (hidden by default) -->
+            <div id="task-form-container" class="mb-4" style="display:none;">
+                <form id="task-form" class="card card-glass" onsubmit="App.handleFormSubmit(event)">
+                    <h2 id="form-title" class="form-heading">Thêm Nhiệm Vụ Mới</h2>
+                    
+                    <div id="form-error" class="form-error" style="display:none;"></div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="input-title">Tiêu đề *</label>
+                        <input type="text" id="input-title" class="form-input" placeholder="Nhiệm vụ cần hoàn thành?">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="input-description">Mô tả</label>
+                        <textarea id="input-description" class="form-textarea" rows="3" placeholder="Thêm chi tiết..."></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group flex-1">
+                            <label class="form-label" for="input-priority">Mức ưu tiên</label>
+                            <select id="input-priority" class="form-select">
+                                <option value="Low">Thấp</option>
+                                <option value="Medium" selected>Trung bình</option>
+                                <option value="High">Cao</option>
+                            </select>
+                        </div>
+                        <div class="form-group flex-1">
+                            <label class="form-label" for="input-duedate">Hạn chót</label>
+                            <input type="datetime-local" id="input-duedate" class="form-input">
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-ghost" onclick="App.hideForm()">Hủy</button>
+                        <button type="submit" id="btn-submit" class="btn btn-primary">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+                            Lưu Nhiệm Vụ
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Filter & Sort Controls -->
+            <div class="card card-glass filter-bar mb-4">
+                <div class="filter-row">
+                    <div class="filter-group">
+                        <label class="form-label" for="filter-priority">Lọc theo Ưu tiên</label>
+                        <select id="filter-priority" class="form-select" onchange="App.handleFilterChange()">
+                            <option value="">Tất cả</option>
+                            <option value="High">Cao</option>
+                            <option value="Medium">Trung bình</option>
+                            <option value="Low">Thấp</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label class="form-label" for="filter-status">Lọc theo Trạng thái</label>
+                        <select id="filter-status" class="form-select" onchange="App.handleFilterChange()">
+                            <option value="">Tất cả</option>
+                            <option value="pending">Chưa hoàn thành</option>
+                            <option value="completed">Đã hoàn thành</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label class="form-label" for="filter-sort">Sắp xếp theo</label>
+                        <select id="filter-sort" class="form-select" onchange="App.handleFilterChange()">
+                            <option value="-">Mặc định</option>
+                            <option value="dueDate-asc">Hạn chót: Sớm nhất</option>
+                            <option value="dueDate-desc">Hạn chót: Muộn nhất</option>
+                            <option value="priority-asc">Ưu tiên: Cao → Thấp</option>
+                            <option value="priority-desc">Ưu tiên: Thấp → Cao</option>
+                            <option value="createdAt-desc">Mới tạo nhất</option>
+                        </select>
+                    </div>
+                    <div class="filter-group filter-action">
+                        <button class="btn btn-ghost w-full" onclick="App.clearFilters()">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                            Xóa bộ lọc
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Task List -->
+            <div id="task-list" class="task-list mt-4">
+                <!-- Tasks rendered by JS -->
+            </div>
+
+            <!-- Loading State -->
+            <div id="loading-state" class="loading-container" style="display:none;">
+                <div class="spinner"></div>
+                <p>Đang tải nhiệm vụ...</p>
+            </div>
+
+            <!-- Error State -->
+            <div id="error-state" class="error-container" style="display:none;">
+                <p id="error-message" class="text-danger"></p>
+            </div>
+
+            <!-- Empty State -->
+            <div id="empty-state" class="card card-glass empty-state" style="display:none;">
+                <div class="empty-icon">📝</div>
+                <h3>Chưa có nhiệm vụ nào!</h3>
+                <p>Danh sách nhiệm vụ hiện đang trống. Hãy thêm nhiệm vụ đầu tiên.</p>
+            </div>
+        </main>
+
+        <footer class="app-footer">
+            <p>Task Manager PHP &copy; 2026 — Built with ❤️</p>
+        </footer>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
